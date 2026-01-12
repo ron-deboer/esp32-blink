@@ -1,0 +1,138 @@
+PROJECT: ESP32 Blink Application
+
+VERSION: 1.0.0
+
+STATUS: ACTIVE
+
+SOURCE OF TRUTH:
+This document is the single authoritative specification.
+Source code must conform exactly to this specification.
+If this document changes, code must be regenerated.
+
+----------------------------------------------------------------
+
+1. PURPOSE
+
+Implement a minimal ESP32 firmware application that blinks the
+on-board LED at a fixed interval. This application is intended
+to validate the ESP32 Arduino toolchain and serve as a baseline
+for future feature expansion.
+
+----------------------------------------------------------------
+
+2. TARGET PLATFORM
+
+- MCU: ESP32
+- Framework: Arduino
+- Language: C++
+- Build Tool: arduino-cli
+
+----------------------------------------------------------------
+
+3. HARDWARE SPECIFICATION
+
+- Board Type: ESP32 Dev Module
+- LED Type: On-board LED
+- LED GPIO Pin: LED_PIN
+- Power Source: USB
+
+----------------------------------------------------------------
+
+4. FUNCTIONAL REQUIREMENTS
+
+4.1 Blink Behavior
+
+- The LED_PIN shall turn ON for a configurable duration: BLINK_INTERVAL_MS milliseconds.
+- The LED_PIN shall turn OFF for BLINK_INTERVAL_MS milliseconds.
+- The blink cycle shall repeat indefinitely.
+
+4.2 Startup Behavior
+
+- The LED_PIN shall be OFF at startup before the first delay cycle.
+
+4.3 Configuration Parameters
+
+- BLINK_INTERVAL_MS: integer, default 1000
+- LED_PIN: integer, default 8
+
+----------------------------------------------------------------
+
+5. SOFTWARE DESIGN
+
+5.1 Initialization (setup)
+
+- Configure GPIO pin LED_PIN as OUTPUT.
+- Ensure LED_PIN is initially OFF.
+
+5.2 Main Loop (loop)
+
+- Set LED_PIN HIGH.
+- Delay for BLINK_INTERVAL_MS milliseconds.
+- Set LED_PIN LOW.
+- Delay for BLINK_INTERVAL_MS milliseconds.
+- Repeat forever.
+
+----------------------------------------------------------------
+
+6. SOURCE CODE REQUIREMENTS
+
+- File name: blink.ino
+- Must define:
+  - setup()
+  - loop()
+- Must use Arduino core functions only:
+  - pinMode()
+  - digitalWrite()
+  - delay()
+- No external libraries are permitted.
+
+----------------------------------------------------------------
+
+7. BUILD REQUIREMENTS
+
+7.1 Arduino CLI Version
+
+- Minimum version: 0.35.0
+
+7.2 ESP32 Core
+
+- The ESP32 Arduino core must be installed using:
+  arduino-cli core install esp32:esp32
+
+7.3 Compile Command
+
+arduino-cli compile --fqbn esp32:esp32:esp32 .
+
+7.4 Upload Command
+
+arduino-cli upload -p <SERIAL_PORT> --fqbn esp32:esp32:esp32 .
+
+----------------------------------------------------------------
+
+8. CONSTRAINTS
+
+- No serial output.
+- No Wi-Fi or Bluetooth.
+- No power management or sleep modes.
+- No dynamic memory allocation.
+- No global state beyond GPIO configuration.
+
+----------------------------------------------------------------
+
+9. ACCEPTANCE CRITERIA
+
+- Code compiles successfully using arduino-cli.
+- Firmware uploads without errors.
+- On-board LED blinks at approximately 1 Hz.
+- Behavior matches this specification exactly.
+
+----------------------------------------------------------------
+
+10. CHANGE POLICY
+
+- All behavioral changes MUST be made in this document.
+- Manual edits to generated source code are discouraged.
+- Regeneration is the preferred mechanism for updates.
+
+----------------------------------------------------------------
+END OF SPECIFICATION
