@@ -1,6 +1,6 @@
 #include <Arduino.h>
 
-#define BLINK_INTERVAL_MS 1000
+#define BLINK_INTERVAL_MS 750
 #define LED_PIN 8
 
 void setup() {

@@ -52,7 +52,7 @@ for future feature expansion.
 
 4.3 Configuration Parameters
 
-- BLINK_INTERVAL_MS: integer, default 1000
+- BLINK_INTERVAL_MS: integer, default 750
 - LED_PIN: integer, default 8
 
 ----------------------------------------------------------------
